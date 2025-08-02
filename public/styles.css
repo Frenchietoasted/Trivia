@@ -1,0 +1,35 @@
+h1 {
+    text-align: center;
+    margin: 50px;
+}
+.form {
+    display:flex;
+    justify-content: center;
+}
+form select{
+    background-color: aliceblue;
+}
+.form-submit{
+    border-radius: 5%;
+}
+body {
+    background-color: rgba(255, 255, 255, 0.1);
+    background-image:  radial-gradient(#717288 0.6000000000000001px, transparent 0.6000000000000001px), radial-gradient(#717288 0.6000000000000001px, #e5e5f7 0.6000000000000001px);
+    background-size: 24px 24px;
+    background-position: 0 0,12px 12px;
+}
+form>label{
+    border:solid gray;
+    background-color: aliceblue;
+}
+.spoiler span {
+  color: transparent;
+  background-color: rgb(11, 6, 152);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+.spoiler.revealed span {
+  color: inherit;
+  background-color: inherit;
+}
