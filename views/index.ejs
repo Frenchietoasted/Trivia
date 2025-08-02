@@ -14,7 +14,9 @@
     
     <h1>Trivia Time!</h1>
 
-    <form action="/" id="form" class="form my-2" method="POST">
+    <form action="/" id="form" class="form my-2" method="POST"> 
+        <%#  Form takes input from users regarding no.of questions, question category, Difficulty level and type
+        (mcq) or true/false%>
         
         
         <label for="questions">No. of Questions</label>
@@ -63,28 +65,37 @@
         <button type="submit" class="form-submit">Generate</button>
     </form>
     <section>
+    <%# Response section %>
     <% if (locals.questionList) {%>
         <% questionList.forEach((question,index) => { %>
+            <%# for every question in the returned list %>
          
         <div class="container p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-3 m-3">
             <h2 class="question">
-                <%= question.question %>
+                <%= question.question %> 
+                <%# question %>
             </h2>
         <div>
             <% if (question.type==="multiple") { %>
                 <% question.incorrect_answers.forEach(answer => { %>
-                    <input type="radio" id="<%=answer %>" name="<%=index %>">
+                    <input type="radio" id="<%=answer %>" name="<%=index %>"> 
+                    <%# Radio type for mcqs. name=index so that we retain basic radio behavior %>
                     <label for="<%=answer %>"><b><%=answer %></b></label>
                 <% }) %>
             <%} else { %>
+                <%# True/False radio system %>
                 <input type="radio">
                 <label for="true"><b>True</b></label>
                 <input type="radio">
                 <label for="false"><b>False</b></label>
             <% } %>
         </div>
-        
-        <span class="spoiler" onclick="this.classList.toggle('revealed')">Answer: <span><%=question.correct_answer %></span></span>
+
+        <%# Shows the answer (Too sleepy to write checking code again)%>
+        <span class="spoiler" onclick="this.classList.toggle('revealed')">
+            Answer: <span><%=question.correct_answer %></span>
+        </span>
+        <%# Goodnight %>
         </div>
     <% }) %>
     <% } else {%>
